@@ -1,0 +1,12 @@
+datasets>=2.18
+easyocr>=1.7
+torch>=2.1
+torchvision>=0.16
+numpy>=1.24
+pandas>=2.0
+matplotlib>=3.7
+seaborn>=0.12
+opencv-python-headless>=4.8
+Pillow>=10.0
+tqdm>=4.66
+rapidfuzz>=3.6
