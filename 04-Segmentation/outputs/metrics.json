@@ -1,0 +1,17 @@
+{
+  "dataset": "Kvasir-SEG",
+  "models": {
+    "HSV Baseline": {
+      "dice": 0.2763,
+      "iou": 0.1786
+    },
+    "U-Net": {
+      "dice": 0.2752,
+      "iou": 0.1844
+    },
+    "Mask R-CNN": {
+      "dice": 0.0,
+      "iou": 0.0
+    }
+  }
+}
