@@ -1,6 +1,6 @@
-<p align="center"><img src="./readme.jpg" alt="Mastering CV" width="100%" /></p>
+#Mastering-CV
 
-Mastering-CV
+<p align="center"><img src="./readme.jpg" alt="Mastering CV" width="100%" /></p>
 
 I built this repo to learn practical computer vision concepts by shipping complete, self-contained projects—from classical OpenCV filtering to modern object detection, segmentation, multi-object tracking, Document AI, and face verification. Every module pairs a reproducible notebook with real-world datasets, honest benchmark results, and clear technical notes.
 
