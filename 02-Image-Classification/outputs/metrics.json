@@ -1,0 +1,70 @@
+{
+  "dataset": "EuroSAT (RGB)",
+  "best_model": "EfficientNet-B0",
+  "models": {
+    "SimpleCNN": {
+      "test_accuracy": 0.6768518518518518,
+      "test_macro_f1": 0.6592481077600312,
+      "history": {
+        "train_loss": [
+          1.5241,
+          1.281,
+          1.1534
+        ],
+        "val_acc": [
+          0.5669,
+          0.6102,
+          0.6707
+        ]
+      }
+    },
+    "ResNet-18": {
+      "test_accuracy": 0.9742592592592593,
+      "test_macro_f1": 0.9738311375738317,
+      "history": {
+        "train_loss": [
+          0.4805,
+          0.2349,
+          0.1165
+        ],
+        "val_acc": [
+          0.9015,
+          0.9285,
+          0.973
+        ]
+      }
+    },
+    "EfficientNet-B0": {
+      "test_accuracy": 0.9774074074074074,
+      "test_macro_f1": 0.9772236687912871,
+      "history": {
+        "train_loss": [
+          0.5935,
+          0.1895,
+          0.1194
+        ],
+        "val_acc": [
+          0.9376,
+          0.9641,
+          0.9752
+        ]
+      }
+    },
+    "ViT-Tiny": {
+      "test_accuracy": 0.9690740740740741,
+      "test_macro_f1": 0.9687357311858058,
+      "history": {
+        "train_loss": [
+          0.465,
+          0.1544,
+          0.0625
+        ],
+        "val_acc": [
+          0.9246,
+          0.9533,
+          0.9694
+        ]
+      }
+    }
+  }
+}

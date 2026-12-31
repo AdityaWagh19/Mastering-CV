@@ -2,7 +2,7 @@
 
 Deep learning models classify Sentinel-2 satellite tiles into 10 real-world land-use and land-cover categories.
 This module uses **EuroSAT (RGB)** (27,000 images, 64 × 64 px, 10 balanced classes) loaded directly via `torchvision.datasets.EuroSAT`.
-Headline benchmark results *(Pending Execution — populate from `outputs/metrics.json` after running `walkthrough.ipynb`)*.
+Headline benchmark results: **EfficientNet-B0** achieves **97.74% Test Accuracy / 0.9772 Macro F1** (+30.05% over SimpleCNN baseline), ahead of **ResNet-18** (97.43%) and **ViT-Tiny** (96.91%).
 
 ---
 
@@ -116,23 +116,24 @@ flowchart LR
 
 ## 6. Experimental Results & Diagnostic Visualizations
 
-> [!NOTE]
-> Results below are placeholders until `walkthrough.ipynb` is executed. Populate exact numbers from `outputs/metrics.json`.
-
 | Model | Test Accuracy | Test Macro F1 | Best Epoch Val Acc |
 | :--- | :---: | :---: | :---: |
-| **SimpleCNN (Baseline)** | TBD | TBD | TBD |
-| **ResNet-18** | TBD | TBD | TBD |
-| **EfficientNet-B0** | TBD | TBD | TBD |
-| **ViT-Tiny** | TBD | TBD | TBD |
+| **SimpleCNN (Baseline)** | 67.69% | 0.6592 | 67.07% |
+| **ResNet-18** | 97.43% | 0.9738 | 97.30% |
+| **EfficientNet-B0** | **97.74%** | **0.9772** | **97.52%** |
+| **ViT-Tiny** | 96.91% | 0.9687 | 96.94% |
+
+*(Trained for 3 epochs on a stratified 4,000-image train subset on GTX 1650 4 GB VRAM; evaluated on the full EuroSAT test split.)*
 
 ### Why Did X Happen?
-*(Populate after execution: e.g., why pretrained models jump dramatically over SimpleCNN in 2–3 epochs, where `AnnualCrop` and `PermanentCrop` confuse in the confusion matrix, and how ViT-Tiny compares with EfficientNet-B0 on efficiency.)*
+- **Why pretrained models jumped +29–30% over SimpleCNN (67.69% → 97.74%):** With only 3 epochs on 4,000 training images, ImageNet-pretrained backbones start with rich edge, texture, and shape detectors that adapt immediately to aerial land-cover textures, whereas the 3-block scratch CNN must learn visual primitives from zero.
+- **Why EfficientNet-B0 slightly beat ResNet-18 (97.74% vs. 97.43%) with fewer parameters:** Compound scaling and Squeeze-and-Excitation (SE) channel attention let MBConv blocks selectively emphasize discriminative color/texture channels (e.g., green vegetation vs. gray asphalt vs. blue water) cleanly in just ~15.6 MB of weights.
+- **Why ViT-Tiny had the lowest train loss (0.0625) yet trailed EfficientNet-B0 slightly on test (96.91%):** Patch-16 self-attention lacks local convolutional inductive bias, so with only 4,000 training samples it memorizes training patches faster while generalizing slightly below the strongest CNNs — more data or epochs typically closes that gap.
 
 | Plot / Visual | Why We Used It | How to Interpret It | Key Takeaway |
 | :--- | :--- | :--- | :--- |
-| **`01_eda.png`** | Check class balance, RGB channel intensity profiles, and native aspect ratios | Left confirms balanced 10 classes; KDE shows R/G/B separation across vegetation vs. water | *Pending execution* |
-| **`02_eval.png`** | Compare test Accuracy/Macro F1 across architectures and pinpoint class confusions | Left bar chart ranks models; right confusion matrix highlights off-diagonal errors for the best model | *Pending execution* |
+| **`01_eda.png`** | Check class balance, RGB channel intensity profiles, and native aspect ratios | Left confirms balanced 10 classes in the train split; KDE shows R/G/B separation across vegetation vs. water | All tiles are 64×64 square RGB images with clear chromatic cues across land-use classes |
+| **`02_eval.png`** | Compare test Accuracy/Macro F1 across architectures and pinpoint class confusions | Left bar chart ranks models; right confusion matrix highlights off-diagonal errors for `EfficientNet-B0` | All three pretrained architectures exceed 96.8% Macro F1; remaining errors cluster around visually similar vegetation/crop classes |
 
 ![EDA Diagnostics](./outputs/01_eda.png)
 ![Evaluation Diagnostics](./outputs/02_eval.png)
