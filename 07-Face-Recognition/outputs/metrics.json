@@ -1,0 +1,18 @@
+{
+  "dataset": "LFW (Labeled Faces in the Wild)",
+  "num_test_pairs": 1000,
+  "raw_pixel_baseline": {
+    "ROC_AUC": 0.68758,
+    "Accuracy": 0.631,
+    "EER": 0.369,
+    "TAR@FAR=1%": 0.088,
+    "threshold": 0.9287337064743042
+  },
+  "mtcnn_facenet_vggface2": {
+    "ROC_AUC": 0.996624,
+    "Accuracy": 0.982,
+    "EER": 0.01800000000000001,
+    "TAR@FAR=1%": 0.972,
+    "threshold": 0.4155822992324829
+  }
+}
