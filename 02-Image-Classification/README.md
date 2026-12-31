@@ -171,6 +171,11 @@ Instead of scaling only depth, width, or resolution arbitrarily, compound scalin
 
 **Q6. What is the role of the `[CLS]` token and positional embeddings in ViT?**
 Because self-attention is permutation-equivariant, positional embeddings inject 2D patch location information. The learnable `[CLS]` token aggregates global context across all patches through self-attention layers and feeds the final linear classification head.
+**Q7. What are the core trade-offs between CNNs and Vision Transformers (ViTs)?**
+CNNs have strong local translation-equivariant inductive bias, making them data-efficient on small-to-medium datasets with linear spatial scaling. ViTs capture global patch interactions from layer 1, but lack local inductive bias (needing large-scale pretraining) and scale quadratically ($O(N^2)$) with patch count.
+
+**Q8. How would you prevent overfitting when transfer learning on just 1,000 images?**
+Use a pretrained backbone, replace the classification head, freeze early layers first to train only the head, then selectively unfreeze deeper blocks with a very low learning rate (`1e-4`–`1e-5`), weight decay, and strong augmentations (random flips, crops, color jitter).
 
 ---
 

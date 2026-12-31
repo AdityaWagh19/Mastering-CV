@@ -164,6 +164,11 @@ Vanilla IoU gives zero gradient when predicted and ground-truth boxes don't over
 
 **Q6. What problem does Soft-NMS solve compared to standard Greedy NMS?**
 Standard NMS hard-deletes any overlapping box with IoU above threshold, which drops true detections in dense crowds (e.g., two pedestrians standing close together). Soft-NMS smoothly decays their confidence score instead, allowing valid nearby objects to survive.
+**Q7. How does the Region Proposal Network (RPN) work in Faster R-CNN?**
+The RPN slides a small convolutional network over the backbone feature map and evaluates predefined anchor boxes (scales and aspect ratios) at each location, outputting an objectness score and bounding-box regression offsets that pass into RoIAlign.
+
+**Q8. How do you compute mean Average Precision (mAP), and why use Precision–Recall curves?**
+Sort predictions by confidence, match them to ground-truth boxes at an IoU threshold, and trace Precision vs. Recall to compute Average Precision (area under the PR curve) per class. Averaging AP across all classes yields mAP; COCO averages over 10 IoU thresholds (`0.50:0.95`).
 
 ---
 

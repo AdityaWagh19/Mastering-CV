@@ -150,6 +150,11 @@ LayoutLM is a *two-step* multimodal Transformer that takes OCR tokens + 2D bound
 
 **Q6. Why are quad polygons better than axis-aligned boxes for scene/receipt text?**
 Wrinkled paper and tilted camera angles rotate text lines; tight quad polygons isolate individual text strips without capturing distracting characters from adjacent lines.
+**Q7. Why does CRAFT detect individual characters + affinity instead of full word boxes?**
+Word-level detectors struggle on curved, tilted, or arbitrarily long lines. CRAFT predicts pixel-level character **region** scores and between-character **affinity** scores, linking characters smoothly into arbitrary polygons regardless of text curvature.
+
+**Q8. When should you prefer CER vs. WER for evaluating OCR?**
+Use **CER** for dense codes, totals, receipts, or handwritten IDs where a single wrong character alters meaning. Use **WER** for prose documents (contracts, invoices) where word-level readability and downstream NLP correctness matter most.
 
 ---
 

@@ -156,6 +156,11 @@ EER is the point on the ROC/DET curve where the False Acceptance Rate equals the
 
 **Q6. Why is face alignment important before embedding extraction?**
 Deep face embedders assume consistent locations for eyes, nose, and mouth. Aligning via facial landmarks removes in-plane rotation and scale jitter so the network dedicates its capacity to identity rather than pose normalization.
+**Q7. Why did ArcFace outperform standard Softmax and CosFace in deep face recognition?**
+ArcFace adds an explicit angular margin $m$ directly to the angle $\theta$ between the normalized feature vector and class weight vector inside hyperspherical softmax ($\cos(\theta + m)$). This enforces tighter intra-class angular clusters and cleaner open-set separation across unseen identities.
+
+**Q8. How do you choose a similarity threshold $\tau$ using FAR and FRR?**
+Raising $\tau$ makes authentication stricter (lowers **FAR**, fewer impostors accepted) at the cost of higher **FRR** (more legitimate users asked to retry). Tune $\tau$ on a held-out identity-disjoint validation set to match business risk — e.g., banking targets very low FAR, while consumer tagging balances near EER.
 
 ---
 

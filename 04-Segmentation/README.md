@@ -159,6 +159,11 @@ It replaces RoIPool with **RoIAlign** (exact bilinear interpolation) and predict
 
 **Q6. What is the mathematical relationship between IoU and Dice coefficient?**
 They are monotonically related: $\text{Dice} = \frac{2\,\text{IoU}}{1 + \text{IoU}}$ and $\text{IoU} = \frac{\text{Dice}}{2 - \text{Dice}}$. Dice is always ≥ IoU and weights true positives twice as heavily in the numerator.
+**Q7. Why is U-Net so effective on small medical imaging datasets?**
+Its symmetric encoder–decoder with skip concatenations merges coarse semantic context with crisp high-resolution localization maps directly, requiring far fewer annotated scans than plain FCNs or transformer segmenters trained from scratch.
+
+**Q8. How do you choose between Dice loss, BCE, and Focal loss for segmentation?**
+BCE provides smooth early pixel gradients but can favor background under severe skew. Dice loss directly optimizes foreground overlap (F1). Focal loss down-weights easy background pixels via $(1 - p_t)^\gamma$ to focus gradients on hard boundary regions.
 
 ---
 

@@ -206,6 +206,11 @@ In BGR/RGB, illumination changes shift all three channels simultaneously. HSV an
 
 **Q6. What is the difference between Sobel and Laplacian edge operators?**
 Sobel uses first-order derivatives ($G_x, G_y$) to measure edge strength and direction, giving thicker directional responses. Laplacian uses second-order derivatives ($\nabla^2 I$) to find zero-crossings isotropically, highlighting fine detail but amplifying high-frequency noise unless smoothed first (LoG).
+**Q7. What is the difference between Gaussian, Median, and Bilateral filtering?**
+Gaussian blur is linear and smooths all edges uniformly. Median filtering replaces each pixel with the neighborhood median, removing salt-and-pepper impulse noise while keeping step edges. Bilateral filtering weights both spatial distance and intensity difference, denoising flat regions while preserving sharp borders.
+
+**Q8. Why is the Canny edge detector generally preferred over Sobel alone?**
+Sobel computes noisy first-order gradients that yield thick, broken edge maps. Canny adds Gaussian smoothing, Non-Maximum Suppression (thinning edges to 1 pixel), and double-threshold hysteresis to link weak edge segments only when connected to strong edges.
 
 ---
 

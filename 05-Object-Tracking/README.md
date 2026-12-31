@@ -159,6 +159,11 @@ When objects frequently undergo long, complete occlusions or cross paths in visu
 
 **Q6. Why do new tracks in ByteTrack spawn only from unmatched high-confidence detections?**
 Low-confidence detections contain many background false positives. Restricting track birth to high-confidence detections preserves precision while still letting low-confidence boxes extend *already confirmed* tracks.
+**Q7. Explain the two-step Predict–Update loop of a Kalman Filter in MOT.**
+**Predict** propagates each track's state (position, size, velocity) forward using a linear motion model to estimate where the object should be in the next frame. **Update** fuses that prediction with the noisy new bounding-box measurement from the detector to refine the state estimate and uncertainty.
+
+**Q8. Why does ByteTrack keep low-confidence detections instead of discarding them like SORT?**
+Partially occluded or blurred pedestrians often have detector scores between `0.15` and `0.50`. ByteTrack matches high-confidence boxes first, then uses low-confidence boxes in a second stage strictly against unmatched existing tracks — rescuing occluded trajectories without letting noise spawn false new IDs.
 
 ---
 
