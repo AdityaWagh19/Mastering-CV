@@ -1,0 +1,13 @@
+{
+  "dataset": "CORD-v2",
+  "num_test_evaluated": 30,
+  "raw_baseline": {
+    "CER": 0.2646517795405943,
+    "WER": 0.6731225753497707
+  },
+  "preprocessed_ocr": {
+    "CER": 0.2205799048178839,
+    "WER": 0.5438667930008511
+  },
+  "total_price_exact_match": 0.20689655172413793
+}
