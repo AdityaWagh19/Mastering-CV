@@ -2,7 +2,7 @@
 
 Two-stage (**Faster R-CNN ResNet50-FPN v2**) and single-stage (**YOLOv8n**) detectors compete on crowded drone traffic scenes.
 This module uses **VisDrone2019-DET** (6,471 train / 548 val / 1,610 test aerial images, 10 urban object classes).
-Headline benchmark results *(Pending Execution — populate from `outputs/metrics.json` after running `walkthrough.ipynb`)*.
+Headline benchmark results (2-epoch, 150-image apples-to-apples subset on GTX 1650 at 640 px): **Faster R-CNN ResNet50-FPN v2** achieves **P@0.5 = 0.4046 / R@0.5 = 0.3055** (**197.3 ms/img**, ~5.1 FPS), while **YOLOv8n** reaches **mAP@0.5 = 0.0191 / R@0.5 = 0.0542** after 2 early epochs (see analysis below).
 
 ---
 
@@ -112,21 +112,20 @@ flowchart LR
 
 ## 6. Experimental Results & Diagnostic Visualizations
 
-> [!NOTE]
-> Results below are placeholders until `walkthrough.ipynb` is executed. Populate exact metrics from `outputs/metrics.json`.
-
 | Model | Precision@0.5 | Recall@0.5 | mAP@0.5 | mAP@0.5:0.95 | Latency (ms/img) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Faster R-CNN ResNet50-FPN v2** | TBD | TBD | — | — | TBD |
-| **YOLOv8n** | TBD | TBD | TBD | TBD | TBD |
+| **Faster R-CNN ResNet50-FPN v2** | **0.4046** | **0.3055** | — | — | 197.34 (~5.1 FPS) |
+| **YOLOv8n (2 epochs, 150 imgs)** | 0.0177 | 0.0542 | 0.0191 | 0.0094 | — |
 
 ### Why Did X Happen?
-*(Populate after execution: e.g., why tiny pedestrians hurt mAP@0.5:0.95 more than mAP@0.5, why YOLOv8n runs far faster than Faster R-CNN, and how raising `imgsz` helps distant vehicles.)*
+- **Why Faster R-CNN reached P@0.5 = 0.4046 / R@0.5 = 0.3055 in just 2 epochs while YOLOv8n sat at mAP@0.5 = 0.0191:** Two factors explain this gap: (1) Faster R-CNN's pretrained ResNet50-FPN + RPN already produces strong objectness proposals immediately and was evaluated via class-agnostic IoU matching (`score ≥ 0.4`), whereas (2) YOLOv8n reports strict **10-class** COCO-style AP and its tiny 3.2 M anchor-free Task-Aligned Assigner head typically needs 30–100 epochs on full VisDrone (6,471 images) to converge across small, rare classes like `awning-tricycle`.
+- **Why `mAP@0.5:0.95` (0.0094) is roughly half of `mAP@0.5` (0.0191):** On tiny aerial pedestrians and vehicles (<32 px), even a 2–3 pixel boundary offset drops IoU sharply below higher thresholds (`0.75`–`0.95`).
+- **Why Faster R-CNN ran at 197.3 ms/img (~5.1 FPS):** Even capped at `min_size=480, max_size=640`, two-stage RPN + RoIAlign proposal refinement carries far higher per-frame compute than single-stage YOLO inference.
 
 | Plot / Visual | Why We Used It | How to Interpret It | Key Takeaway |
 | :--- | :--- | :--- | :--- |
-| **`01_eda.png`** | Diagnose class imbalance, small-object scale (`log10` area), aspect ratios, and GT boxes | Left shows dominant `car`/`pedestrian` skew; area histogram highlights tiny-box prevalence | *Pending execution* |
-| **`02_eval.png`** | Side-by-side qualitative check of Faster R-CNN vs. YOLOv8n on a crowded drone scene | Compare missed small objects, tight box alignment, and duplicate suppression | *Pending execution* |
+| **`01_eda.png`** | Diagnose class imbalance, small-object scale (`log10` area), aspect ratios, and GT boxes | Left shows dominant `car`/`pedestrian` skew; area histogram highlights tiny-box prevalence | VisDrone is dominated by dense, small vehicles and pedestrians with extreme class skew |
+| **`02_eval.png`** | Side-by-side qualitative check of Faster R-CNN vs. YOLOv8n on a crowded drone scene | Compare missed small objects, tight box alignment, and duplicate suppression | After 2 short epochs, Faster R-CNN recovers far more aerial boxes while YOLOv8n needs longer training |
 
 ![EDA Diagnostics](./outputs/01_eda.png)
 ![Evaluation Diagnostics](./outputs/02_eval.png)
