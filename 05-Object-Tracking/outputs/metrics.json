@@ -1,0 +1,24 @@
+{
+  "dataset": "MOT17",
+  "test_sequence": "MOT17-11-SDP",
+  "trackers": {
+    "Greedy IoU Baseline": {
+      "MOTA": 0.6437201461084574,
+      "Precision": 0.8921026974325642,
+      "Recall": 0.7712840685585839,
+      "IDSW": 122.0
+    },
+    "SORT": {
+      "MOTA": 0.6583309918516438,
+      "Precision": 0.8921026974325642,
+      "Recall": 0.7712840685585839,
+      "IDSW": 70.0
+    },
+    "ByteTrack-Lite": {
+      "MOTA": 0.6617027254846868,
+      "Precision": 0.8894261766602192,
+      "Recall": 0.775217757797134,
+      "IDSW": 61.0
+    }
+  }
+}

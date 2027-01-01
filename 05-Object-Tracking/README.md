@@ -2,7 +2,7 @@
 
 Tracking-by-detection algorithms maintain consistent pedestrian identities across crowded street video sequences.
 This module uses **MOT17** (`train` split, 7 HD sequences, 30 fps, ~5,300+ frames) with frame-level detections and ground-truth track IDs.
-Headline benchmark results *(Pending Execution — populate from `outputs/metrics.json` after running `walkthrough.ipynb`)*.
+Headline benchmark results (`MOT17-11-SDP`, sequence-disjoint test): **ByteTrack-Lite** achieves **MOTA 0.6617 / Recall 0.7752 / 61 ID switches**, cutting ID switches in half (**−50%**) vs. Greedy IoU baseline (122 IDSW) and beating SORT (70 IDSW).
 
 ---
 
@@ -106,22 +106,22 @@ flowchart LR
 
 ## 6. Experimental Results & Diagnostic Visualizations
 
-> [!NOTE]
-> Results below are placeholders until `walkthrough.ipynb` is executed. Populate exact metrics from `outputs/metrics.json`.
-
 | Tracker | MOTA | Precision | Recall | ID Switches (IDSW) |
 | :--- | :---: | :---: | :---: | :---: |
-| **Greedy IoU Baseline** | TBD | TBD | TBD | TBD |
-| **SORT** | TBD | TBD | TBD | TBD |
-| **ByteTrack-Lite** | TBD | TBD | TBD | TBD |
+| **Greedy IoU Baseline** | 0.6437 | **0.8921** | 0.7713 | 122 |
+| **SORT** | 0.6583 | **0.8921** | 0.7713 | 70 |
+| **ByteTrack-Lite** | **0.6617** | 0.8894 | **0.7752** | **61** |
+
+*(Evaluated on held-out sequence `MOT17-11-SDP`, first 300 frames, identical `SDP` detections.)*
 
 ### Why Did X Happen?
-*(Populate after execution: e.g., why ByteTrack-Lite reduces ID switches and boosts recall by rescuing occluded low-score detections, and why Greedy IoU fragments tracks during 1-frame detector dropouts.)*
+- **Why SORT cut ID switches by 42.6% (122 → 70) while keeping identical Precision/Recall:** Both Greedy IoU and SORT filter the exact same detections (`score ≥ 0.5`), so frame-level detection TP/FP/FN are unchanged — the entire +0.0146 MOTA gain comes purely from constant-velocity motion prediction + optimal Hungarian assignment holding IDs across crossing pedestrians.
+- **Why ByteTrack-Lite pushed MOTA highest (0.6617), raised Recall (0.7752), and halved IDSW (122 → 61):** Stage-2 association rescues occluded pedestrians whose detector confidence dipped into `[0.15, 0.50)` without letting low-score noise spawn new false tracks, keeping trajectories intact through partial occlusions with only a −0.0027 precision trade-off.
 
 | Plot / Visual | Why We Used It | How to Interpret It | Key Takeaway |
 | :--- | :--- | :--- | :--- |
-| **`01_eda.png`** | Inspect crowd density per frame, track lifetimes, visibility ratios, and GT boxes | Line plot reveals peak crowding; visibility histogram shows occlusion severity | *Pending execution* |
-| **`02_eval.png`** | Compare MOTA/Precision/Recall bars and inspect ByteTrack ID overlays visually | Check whether bounding boxes carry consistent IDs across crowded regions | *Pending execution* |
+| **`01_eda.png`** | Inspect crowd density per frame, track lifetimes, visibility ratios, and GT boxes | Line plot reveals peak crowding; visibility histogram shows occlusion severity | MOT17 scenes show sustained crowd overlap and partial visibility dips that motivate occlusion-aware association |
+| **`02_eval.png`** | Compare MOTA/Precision/Recall bars and inspect ByteTrack ID overlays visually | Check whether bounding boxes carry consistent IDs across crowded regions | ByteTrack-Lite maintains crisp, persistent track IDs while slashing ID switches by 50% vs. Greedy IoU |
 
 ![EDA Diagnostics](./outputs/01_eda.png)
 ![Evaluation Diagnostics](./outputs/02_eval.png)
